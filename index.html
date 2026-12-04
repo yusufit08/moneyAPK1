@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مصروفاتي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>مصروفاتي</title>
+<style>
+:root{--bg:#f3f5fb;--sf:#fff;--ln:rgba(15,23,42,.08);--tx:#111827;--mu:#64748b;--br:#5145e5;--brt:rgba(81,69,229,.09);--ok:#159653;--no:#dc3b45;--wn:#b45309;--iv:#7950c8;--ivt:rgba(121,80,200,.08);--shadow:0 8px 24px rgba(25,35,70,.055)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--sf:#161b26;--ln:rgba(255,255,255,.09);--tx:#e5e7eb;--mu:#94a3b8;--ok:#4ade80;--no:#f87171;--wn:#fbbf24;--brt:rgba(129,140,248,.18);--iv:#a78bfa;--ivt:rgba(167,139,250,.08)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,rgba(99,102,241,.07),transparent 34%),var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding:env(safe-area-inset-top) 0 calc(28px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(120deg,#4338ca,#6d45d7 58%,#8053d6);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px rgba(55,48,163,.18);padding-top:calc(12px + env(safe-area-inset-top))}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.ib{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:12px;width:38px;height:38px;font-size:18px}
+.num{display:inline-block;direction:ltr;unicode-bidi:isolate}
+main{padding:14px 12px 22px;max-width:640px;margin:auto}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:19px;padding:14px;margin-bottom:13px;box-shadow:var(--shadow)}
+.ct{font-weight:700;font-size:15px}
+.sub{font-size:13px;opacity:.9}
+.hero{background:linear-gradient(135deg,#4338ca 0%,#6547d8 55%,#8052d5 100%);color:#fff;border-radius:24px;padding:25px 17px 20px;text-align:center;margin-bottom:14px;box-shadow:0 12px 28px rgba(79,70,229,.22);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.12);border-radius:50%;inset:-105px auto auto -55px;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 45px rgba(255,255,255,.025);pointer-events:none}
+.hl{font-size:14px;opacity:.9}.tot{font-size:clamp(34px,9vw,44px);font-weight:850;margin:7px 0 4px;line-height:1.2;letter-spacing:-1px}.tot small{font-size:16px;font-weight:500;opacity:.85}
+.hs{font-size:14px;opacity:.95}.hn{font-size:12px;opacity:.8;margin-top:8px}
+.wc{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:8px;margin-top:9px;transition:border-color .18s,transform .18s}
+.wh{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:none;border:0;padding:6px 8px;text-align:right}
+.wh span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.wh b{font-size:19px}
+.wa{display:grid;gap:6px;margin-top:2px}
+.wa button{padding:11px 4px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);font-size:13px;font-weight:700;transition:background .15s,transform .15s}
+.wa button.expense{color:var(--no)}.wa button.income{color:var(--ok)}
+.wa button:disabled{opacity:.35;cursor:not-allowed}
+.wa button:active:not(:disabled),.pk:active{transform:scale(.97)}
+.neg{color:var(--no)}
+.avail{text-align:center;color:var(--mu);font-size:14px;margin:6px 0 10px}
+.inv{border:1.5px dashed var(--iv);background:var(--ivt)}.inv .wc{background:var(--sf)}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--ivt);color:var(--iv);border:1px solid var(--iv);white-space:nowrap}
+.itot{font-size:22px;font-weight:800;margin:8px 0 6px;color:var(--iv)}
+.mn{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mn button{background:var(--bg);border:1px solid var(--ln);border-radius:10px;width:36px;height:36px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.st div{background:var(--bg);border-radius:12px;padding:8px 4px}.st b{display:block;font-size:16px}.st span{font-size:12px;color:var(--mu)}
+.dn{display:flex;gap:14px;align-items:center}.dn i{width:96px;height:96px;border-radius:50%;flex:0 0 96px;-webkit-mask:radial-gradient(circle 28px,#0000 98%,#000);mask:radial-gradient(circle 28px,#0000 98%,#000)}
+.lg{flex:1;font-size:13px}.lg div{display:flex;justify-content:space-between;gap:6px;margin:2px 0}.lg u{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}
+.dh{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin:12px 4px 4px}
+.t{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--ln)}.t:last-child{border:0}
+.t .e{font-size:22px;width:36px;text-align:center}.t .m{flex:1;min-width:0}.t .m small{display:block;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.expense{color:var(--no)}.income{color:var(--ok)}.transfer{color:var(--mu)}
+.x{background:none;border:0;color:var(--mu);font-size:16px;padding:6px}
+.empty{text-align:center;color:var(--mu);padding:26px 8px}
+.more-history{display:block;width:100%;margin:10px auto 2px;padding:11px 14px;border:1px solid var(--br);border-radius:13px;background:var(--brt);color:var(--br);font-weight:750;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}.ov.on{display:flex}
+.sh{background:var(--sf);width:100%;max-width:640px;margin:auto;border-radius:24px 24px 0 0;padding:19px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;box-shadow:0 -12px 35px rgba(15,23,42,.12)}
+.sh h3{margin:0 0 12px}.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--bg)}.tabs .on{background:var(--br);color:#fff;border-color:var(--br)}
+label,.lb{display:block;font-size:12px;color:var(--mu);margin:12px 0 6px}
+input,select{width:100%;padding:12px;border-radius:13px;border:1px solid var(--ln);background:var(--bg);outline:none;transition:border-color .15s,box-shadow .15s}input:focus,select:focus{border-color:var(--br);box-shadow:0 0 0 3px var(--brt)}
+.amt{font-size:30px;font-weight:800;text-align:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pri:disabled{opacity:.4;cursor:not-allowed}
+.pri{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:linear-gradient(120deg,#5145e5,#7049d3);color:#fff;font-weight:750;font-size:16px;box-shadow:0 5px 13px rgba(81,69,229,.18)}
+.dg{width:100%;margin-top:8px;padding:11px;border:1px solid var(--no);color:var(--no);background:none;border-radius:14px}
+.mi{display:block;width:100%;text-align:right;padding:14px;margin-bottom:8px;border-radius:14px;border:1px solid var(--ln);background:var(--bg)}
+.hid{display:none}
+#lock{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:none;align-items:center;justify-content:center;padding:24px}
+#lock.on{display:flex}
+.lk{background:var(--sf);color:var(--tx);border-radius:22px;padding:24px 18px 18px;width:100%;max-width:360px;text-align:center}
+.lk .li{font-size:46px}.lk input{text-align:center;font-size:18px}
+.lerr{color:var(--no);font-size:13px;min-height:18px;margin-top:8px}
+.lf{background:none;border:0;color:var(--br);margin-top:8px;font-size:14px;text-decoration:underline}
+.note{font-size:12px;color:var(--mu);margin-top:10px;line-height:1.8}
+body.locked>header,body.locked>main,body.locked>.toast{visibility:hidden}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk{background:var(--bg);border:1.5px solid var(--ln);border-radius:13px;padding:11px 10px;text-align:right;display:flex;flex-direction:column;gap:4px;min-width:0;transition:border-color .15s,background .15s}
+.pk span{font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk b{font-size:15px}
+.pk.on{border-color:var(--br);background:var(--brt)}.pk.on span{color:var(--tx)}
+.pl{font-size:12px;color:var(--iv);margin:10px 2px 6px}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.ch{padding:8px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);font-size:14px}
+.ch.on{background:var(--br);color:#fff;border-color:var(--br)}
+.pv{margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--bg);font-size:13px;line-height:1.8;min-height:20px}
+.pv:empty{display:none}
+.pv.bad{background:rgba(220,38,38,.1);color:var(--no)}
+.acts{display:grid;gap:8px;margin:12px 0}.acts button{padding:12px 6px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);font-weight:600}
+.big{font-size:30px;font-weight:800;margin:4px 0 2px}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + env(safe-area-inset-bottom));background:#172033;color:#fff;padding:12px 17px;border-radius:15px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:92vw;text-align:center;box-shadow:0 8px 28px rgba(15,23,42,.22)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:none;border:0;color:#a5b4fc;font-weight:700;margin-inline-start:10px;padding:2px 4px}
+button:focus-visible{outline:3px solid rgba(99,102,241,.35);outline-offset:2px}button:disabled{cursor:not-allowed} .ct{letter-spacing:-.2px}.dh{font-weight:650}@media(min-width:520px){main{padding-top:20px}.hero{padding:29px 20px 23px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="row"><b style="font-size:18px">💰 مصروفاتي</b><div style="display:flex;gap:8px"><button class="ib hid" id="lockbtn" onclick="showLock()" aria-label="قفل التطبيق">🔒</button><button class="ib" onclick="openMenu()" aria-label="القائمة">⋮</button></div></div></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<div class="ov" id="ov" onclick="if(event.target===this)closeSheet()"><div class="sh" id="sh"></div></div>
+<div id="lock"><div class="lk">
+ <div id="lmain"><div class="li">🔒</div><h3 style="margin:6px 0 14px">مصروفاتي</h3>
+  <input id="lpw" type="password" placeholder="كلمة السر" autocomplete="current-password" onkeydown="if(event.key==='Enter')tryUnlock()">
+  <button class="pri" onclick="tryUnlock()">فتح</button><div class="lerr" id="lerr"></div>
+  <button class="lf hid" id="lforgot" onclick="forgot()">نسيت كلمة السر؟ استخدم البصمة / قفل الهاتف</button></div>
+ <div id="lnew" class="hid"><div class="li">✅</div><h3 style="margin:6px 0 6px">تم التأكد منك</h3><div class="note" style="margin:0 0 12px">اكتب كلمة سر جديدة (٤ أحرف على الأقل)</div>
+  <input id="np1" type="password" placeholder="كلمة السر الجديدة" autocomplete="new-password">
+  <input id="np2" type="password" placeholder="أكّد كلمة السر" autocomplete="new-password" style="margin-top:8px" onkeydown="if(event.key==='Enter')setNewPw()">
+  <button class="pri" onclick="setNewPw()">حفظ وفتح</button><div class="lerr" id="nerr"></div></div>
+</div></div>
+<script>
+const $=s=>document.querySelector(s),CUR={EGP:'ج.م',USD:'$',TON:'TN'};
+const EC=[["أكل","🍽️"],["مواصلات","🚌"],["فواتير","🧾"],["ترفيه","🎮"],["تعليم","📚"],["تسوق","🛍️"],["صحة","💊"],["أخرى","📦"]];
+const IC=[["مرتب","💼"],["دخل إضافي","💵"],["أرباح استثمار","📈"],["هدية","🎁"],["أخرى","📦"]];
+const COL=["#4f46e5","#7c3aed","#0ea5e9","#22c55e","#f59e0b","#ef4444","#ec4899","#64748b"];
+const MN=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const money=v=>{v=Math.round((+v||0)*100)/100;return v.toLocaleString('en-US',{maximumFractionDigits:2})};
+const cur=w=>CUR[w&&w.currency]?w.currency:'EGP',inv=w=>w&&w.wtype==='invest';
+const mb=(v,c)=>`<span class="num">${money(v)} ${CUR[c]}</span>`;
+let S=load(),month=today().slice(0,7),historyLimit=10,T={kind:'expense',w:0,to:0,cat:''};
+function load(){try{const d=JSON.parse(localStorage.getItem('masrofat'));if(d&&Array.isArray(d.wallets))return d}catch(e){}
+  return{nid:10,expenses:[],wallets:[["كاش","💵"],["انستا باي","📲"],["فوري","🟡"],["محفظة 57","👛"]].map((x,i)=>({id:i+1,name:x[0],icon:x[1],opening:0,currency:'EGP',wtype:'normal'}))}}
+function save(){try{localStorage.setItem('masrofat',JSON.stringify(S))}catch(e){alert('تعذّر الحفظ على الجهاز!')}}
+function bal(w,ex){let b=+w.opening||0;for(const t of (ex||S.expenses)){const a=+t.amount||0;
+  if(t.kind==='expense'&&t.wallet_id===w.id)b-=a;else if(t.kind==='income'&&t.wallet_id===w.id)b+=a;
+  else if(t.kind==='transfer'){if(t.wallet_id===w.id)b-=a;if(t.to_wallet_id===w.id)b+=+(t.to_amount||a)}}return Math.round(b*100)/100}
+const WB=()=>Object.fromEntries(S.wallets.map(w=>[w.id,bal(w)]));
+// تحقق موحّد من سلامة دفتر الحسابات: لا رصيد سالب في أي نقطة زمنية.
+function ledgerError(wallets,expenses){
+  if(!Array.isArray(wallets)||!Array.isArray(expenses))return 'هيكل البيانات غير صحيح.';
+  const ids=new Set(),wm={};
+  for(const w of wallets){
+    if(!w||!Number.isSafeInteger(Number(w.id))||Number(w.id)<=0||ids.has(Number(w.id)))return 'يوجد رقم محفظة مكرر أو غير صالح.';
+    ids.add(Number(w.id));wm[w.id]=w;
+    if(!String(w.name||'').trim())return 'يوجد اسم محفظة فارغ.';
+    if(!['EGP','USD','TON'].includes(w.currency||'EGP'))return 'عملة إحدى المحافظ غير مدعومة.';
+    if(!['normal','invest'].includes(w.wtype||'normal'))return 'نوع إحدى المحافظ غير صالح.';
+    if(!Number.isFinite(Number(w.opening))||Number(w.opening)<0)return 'الرصيد الافتتاحي يجب أن يكون صفرًا أو أكثر.';
+  }
+  const txids=new Set(),ledger=[];
+  for(const t of expenses){
+    if(!t||!Number.isSafeInteger(Number(t.id))||Number(t.id)<=0||txids.has(Number(t.id)))return 'يوجد رقم عملية مكرر أو غير صالح.';
+    txids.add(Number(t.id));
+    if(!['expense','income','transfer'].includes(t.kind))return 'نوع إحدى العمليات غير صالح.';
+    const a=Number(t.amount),w=wm[t.wallet_id];
+    if(!w||!Number.isFinite(a)||a<=0)return 'توجد عملية بمبلغ غير صالح أو بمحفظة غير موجودة.';
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(t.date||''))||Number.isNaN(Date.parse(t.date+'T00:00:00')))return 'تاريخ إحدى العمليات غير صالح.';
+    if(t.kind==='expense'&&w.wtype==='invest')return 'لا يمكن تسجيل مصروف مباشر من محفظة استثمار.';
+    if(t.kind==='transfer'){
+      const to=wm[t.to_wallet_id],received=t.to_amount==null?a:Number(t.to_amount);
+      if(!to||to.id===w.id||!Number.isFinite(received)||received<=0)return 'بيانات إحدى التحويلات غير صحيحة.';
+      if((to.currency||'EGP')===(w.currency||'EGP')&&Math.abs(received-a)>.009)return 'مبلغ التحويل لا يطابق عملة المحفظة.';
+      ledger.push({date:t.date,id:Number(t.id),wallet:w.id,delta:-a});
+      ledger.push({date:t.date,id:Number(t.id),wallet:to.id,delta:received});
+    }else ledger.push({date:t.date,id:Number(t.id),wallet:w.id,delta:t.kind==='income'?a:-a});
+  }
+  const balances=Object.fromEntries(wallets.map(w=>[w.id,Math.round((Number(w.opening)||0)*100)/100]));
+  ledger.sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id||(a.delta-b.delta));
+  for(const x of ledger){balances[x.wallet]=Math.round((balances[x.wallet]+x.delta)*100)/100;if(balances[x.wallet]<-.001)return 'العملية بتاريخ '+x.date+' ستجعل رصيد «'+wm[x.wallet].name+'» بالسالب. لا يمكن حفظها.'}
+  return '';
+}
+function shift(m,s){let y=+m.slice(0,4),n=+m.slice(5)+s;while(n<1){n+=12;y--}while(n>12){n-=12;y++}return y+'-'+pad(n)}
+function toast(m,label,fn){const t=$('#toast');t.innerHTML=esc(m)+(label?`<button onclick="toastAct()">${esc(label)}</button>`:'');toast.fn=fn;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),label?6000:3400)}
+function toastAct(){const f=toast.fn;toast.fn=null;$('#toast').classList.remove('on');f&&f()}
+const byCur=(list,B)=>{const o={};list.forEach(w=>{o[cur(w)]=(o[cur(w)]||0)+B[w.id]});return o};
+
+function render(){
+  $('#lockbtn').classList.toggle('hid',!hasLock());
+  const W=S.wallets,wm=Object.fromEntries(W.map(w=>[w.id,w])),B=WB();
+  const nw=W.filter(w=>!inv(w)),iw=W.filter(inv),nt=byCur(nw,B),it=byCur(iw,B);
+  const td=S.expenses.filter(t=>t.date===today()&&t.kind==='expense'&&cur(wm[t.wallet_id])==='EGP').reduce((a,t)=>a+t.amount,0);
+  const fresh=!S.expenses.length&&W.every(w=>!B[w.id]);
+  const others=Object.keys(nt).filter(c=>c!=='EGP').map(c=>'+ '+mb(nt[c],c)).join(' · ');
+  // كارت المحفظة: الرصيد + أزرار العمليات مباشرة (الصرف والتحويل معطّلين لو الرصيد صفر)
+  const card=w=>{const z=B[w.id]<=0,A=inv(w)?[['income','📈 إيداع','income',0],['transfer','🔁 سحب / تحويل','',z]]:[['expense','💸 صرف','expense',z],['income','💵 دخل','income',0],['transfer','🔁 تحويل','',z]];
+    return`<div class="wc"><button class="wh" onclick="openWI(${w.id})"><span>${esc(w.icon)} ${esc(w.name)}</span><b class="${B[w.id]<0?'neg':''}">${mb(B[w.id],cur(w))}</b></button>
+    <div class="wa" style="grid-template-columns:repeat(${A.length},1fr)">${A.map(a=>`<button class="${a[2]}" ${a[3]?'disabled':''} onclick="openTx(${w.id},'${a[0]}')">${a[1]}</button>`).join('')}</div></div>`};
+  const all=S.expenses.filter(t=>(t.date||'').startsWith(month)),eg=all.filter(t=>cur(wm[t.wallet_id])==='EGP');
+  const spent=eg.filter(t=>t.kind==='expense').reduce((a,t)=>a+t.amount,0),earned=eg.filter(t=>t.kind==='income'&&!inv(wm[t.wallet_id])).reduce((a,t)=>a+t.amount,0);
+  const cats={};eg.filter(t=>t.kind==='expense').forEach(t=>{const c=t.category||'أخرى';cats[c]=(cats[c]||0)+t.amount});
+  let acc=0;const rows=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([n,v],i)=>{const pc=spent?v*100/spent:0,r={n,v,pc,c:COL[i%8],f:acc,t:acc+pc};acc+=pc;return r});
+  const ico=Object.fromEntries(EC),ici=Object.fromEntries(IC),days={};
+  // عرض أحدث 10 عمليات فقط مبدئيًا، مع الاحتفاظ بترتيب الأحدث فالأقدم
+  const history=all.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
+  history.slice(0,historyLimit).forEach(t=>(days[t.date]=days[t.date]||[]).push(t));
+  const [y,mo]=month.split('-'),net=earned-spent;
+  $('#app').innerHTML=`<div class="hero"><div class="hl">الرصيد المتاح للصرف</div><div class="tot"><span class="num">${money(nt.EGP||0)}</span> <small>ج.م</small></div>
+  ${others?`<div class="hs">${others}</div>`:''}
+  <div class="hn">${fresh?'ابدأ بإضافة رصيد: اضغط 💵 دخل على أي محفظة':'الاستثمار منفصل عن الرصيد المتاح'+(td>0?' · صرفت النهارده '+money(td)+' ج.م':'')}</div></div>
+  <div class="card"><div class="row"><b class="ct">👛 محافظي</b><button class="x" onclick="openWallet()">＋ محفظة</button></div>
+  ${nw.length?nw.map(card).join(''):'<div class="empty">لا توجد محافظ عادية، اضغط ＋ محفظة</div>'}</div>
+  ${iw.length?`<div class="card inv"><div class="row"><b class="ct">📈 الاستثمار والادخار</b><span class="pill">غير محسوب في الرصيد</span></div>
+  <div class="itot">${Object.keys(it).map(c=>mb(it[c],c)).join(' + ')}</div>${iw.map(card).join('')}</div>`:''}
+  <div class="card"><div class="mn"><button onclick="month=shift(month,1);historyLimit=10;render()">›</button><b>📅 ${MN[+mo-1]} ${y}</b><button onclick="month=shift(month,-1);historyLimit=10;render()">‹</button></div>
+  <div class="st"><div><span>مصروف</span><b class="expense">${money(spent)}</b></div><div><span>دخل</span><b class="income">${money(earned)}</b></div><div><span>الصافي</span><b class="${net<0?'expense':''}"><span class="num">${money(net)}</span></b></div></div></div>
+  ${rows.length?`<div class="card dn"><i style="background:conic-gradient(${rows.map(r=>`${r.c} ${r.f}% ${r.t}%`).join(',')})"></i><div class="lg">${rows.map(r=>`<div><span><u style="background:${r.c}"></u>${ico[r.n]||'📦'} ${esc(r.n)}</span><b>${money(r.v)} · ${Math.round(r.pc)}%</b></div>`).join('')}</div></div>`:''}
+  ${Object.keys(days).map(d=>{const ex=days[d].filter(t=>t.kind==='expense'&&cur(wm[t.wallet_id])==='EGP').reduce((a,t)=>a+t.amount,0);
+   return`<div class="dh"><span>${d}</span><span>${ex?'مصروف اليوم: '+money(ex):''}</span></div><div class="card" style="padding:4px 10px">${days[d].map(t=>{const w=wm[t.wallet_id],tw=wm[t.to_wallet_id],tr=t.kind==='transfer';
+    return`<div class="t"><div class="e">${tr?'🔁':(t.kind==='income'?ici:ico)[t.category]||'📦'}</div><div class="m"><b>${tr?'تحويل':esc(t.category)}</b>${t.note?` <small>${esc(t.note)}</small>`:''}<small>${tr?esc(w&&w.name)+' ← '+esc(tw&&tw.name):esc(w&&w.icon)+' '+esc(w&&w.name)}</small></div>
+    <b class="${t.kind}">${t.kind==='expense'?'-':t.kind==='income'?'+':''}${money(t.amount)} ${CUR[cur(w)]}</b><button class="x" onclick="delTx(${t.id})" aria-label="حذف">✕</button></div>`}).join('')}</div>`}).join('')||'<div class="empty">لا توجد عمليات في هذا الشهر<br>استخدم أزرار المحافظ فوق لتسجيل أول عملية</div>'}
+  ${history.length>historyLimit?`<button class="more-history" onclick="showMoreHistory()">عرض المزيد · ${Math.min(10,history.length-historyLimit)} عمليات</button>`:''}`;
+}
+function showMoreHistory(){historyLimit+=10;render()}
+function sheet(h){$('#sh').innerHTML=h;$('#ov').classList.add('on')}function closeSheet(){$('#ov').classList.remove('on')}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* ===== عملية من محفظة معيّنة ===== */
+const catList=()=>T.kind==='income'?IC:EC;
+function curCat(){const l=catList();if(T.cat&&l.some(x=>x[0]===T.cat))return T.cat;const w=S.wallets.find(x=>x.id===T.w);return T.kind==='income'&&inv(w)?'أرباح استثمار':l[0][0]}
+function pickerHTML(list,sel,B){
+  if(!list.length)return'<div class="empty" style="padding:10px">لا توجد محفظة أخرى — أضف محفظة أولًا</div>';
+  const btn=w=>`<button type="button" class="pk${w.id===sel?' on':''}" onclick="pickTo(${w.id})"><span>${esc(w.icon)} ${esc(w.name)}</span><b class="${B[w.id]<0?'neg':''}">${mb(B[w.id],cur(w))}</b></button>`;
+  const n=list.filter(w=>!inv(w)),i=list.filter(inv);
+  return(n.length?`<div class="pg">${n.map(btn).join('')}</div>`:'')+(i.length?`<div class="pl">📈 استثمار / ادخار (خارج الرصيد المتاح)</div><div class="pg">${i.map(btn).join('')}</div>`:'')}
+function openTx(wid,k){const w=S.wallets.find(x=>x.id===wid);if(!w)return;
+  T={kind:k,w:wid,to:0,cat:''};const tt=k==='expense'?'💸 صرف من ':k==='income'?(inv(w)?'📈 إيداع في ':'💵 دخل إلى '):'🔁 تحويل من ';
+  sheet(`<div class="row"><h3 style="margin:0">${tt}${esc(w.icon)} ${esc(w.name)}</h3><button class="x" onclick="closeSheet()" aria-label="إغلاق">✕</button></div>
+  <div class="avail">المتاح الآن: ${mb(bal(w),cur(w))}</div>
+  <input id="a" class="amt" inputmode="decimal" placeholder="0.00" oninput="preview()">
+  ${k!=='income'?'<div style="text-align:center;margin-top:8px"><button type="button" class="ch" onclick="fillAll()">كل الرصيد</button></div>':''}
+  <div id="cw" class="${k==='transfer'?'hid':''}"><div class="lb">التصنيف</div><div class="cats" id="cats"></div></div>
+  <div id="tw" class="${k==='transfer'?'':'hid'}"><div class="lb">تحويل إلى</div><div id="pt"></div><div id="ta" class="hid"><label>المبلغ المستلم (عملة مختلفة)</label><input id="tam" inputmode="decimal" oninput="preview()"></div></div>
+  <div class="pv" id="pv"></div>
+  <div class="g2"><div><label>التاريخ</label><input type="date" id="d" value="${today()}"></div><div><label>ملاحظة</label><input id="n" maxlength="200" placeholder="اختياري"></div></div>
+  <button class="pri" id="sv" onclick="saveTx()" disabled>حفظ</button>`);
+  refresh();setTimeout(()=>{const a=$('#a');a&&a.focus()},60)}
+function refresh(){
+  if(T.kind==='transfer'){const o=S.wallets.filter(x=>x.id!==T.w);if(!o.some(x=>x.id===T.to))T.to=o.length?o[0].id:0;$('#pt').innerHTML=pickerHTML(o,T.to,WB())}
+  else{const cc=curCat();$('#cats').innerHTML=catList().map((x,i)=>`<button type="button" class="ch${x[0]===cc?' on':''}" onclick="pickCat(${i})">${x[1]} ${esc(x[0])}</button>`).join('')}
+  const a=S.wallets.find(w=>w.id===T.w),b=S.wallets.find(w=>w.id===T.to);
+  $('#ta').classList.toggle('hid',!(T.kind==='transfer'&&a&&b&&cur(a)!==cur(b)));preview()}
+function pickTo(id){T.to=id;refresh()}
+function pickCat(i){T.cat=catList()[i][0];refresh()}
+function fillAll(){const w=S.wallets.find(x=>x.id===T.w);$('#a').value=bal(w);preview();$('#a').focus()}
+const num=v=>{const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));return isFinite(n)?Math.round(n*100)/100:0};
+function preview(){const el=$('#pv'),w=S.wallets.find(x=>x.id===T.w);if(!w)return;
+  const B=WB(),a=num($('#a').value),b=B[w.id],k=T.kind,c=cur(w),tw=k==='transfer'?S.wallets.find(x=>x.id===T.to):null;let h='',bad=false;
+  if(k==='income')h=a>0?`رصيد ${esc(w.name)} بعد الإضافة: ${mb(b+a,c)}`:'';
+  else{bad=a>b;h=bad?`⚠️ الرصيد مش كفاية — المتاح ${mb(b,c)}`:a>0?`${esc(w.name)}: ${mb(b,c)} ← ${mb(b-a,c)}`:''}
+  const need2=!!(tw&&cur(tw)!==c),ta=tw?(need2?num($('#tam').value):a):0;
+  if(tw&&a>0&&!bad&&ta>0)h+=`<br>${esc(tw.name)}: ${mb(B[tw.id],cur(tw))} ← ${mb(B[tw.id]+ta,cur(tw))}`;
+  el.className='pv'+(bad?' bad':'');el.innerHTML=h;
+  $('#sv').disabled=!(a>0&&!bad&&(k!=='transfer'||(tw&&ta>0)))}
+function saveTx(){const kind=T.kind,amount=num($('#a').value),w=S.wallets.find(x=>x.id===T.w);
+  if(amount<=0||!w)return alert('أدخل مبلغًا صحيحًا');
+  if(kind==='expense'&&inv(w))return alert('لا يمكن تسجيل مصروف من محفظة الاستثمار. حوّل المبلغ لمحفظة عادية أولًا.');
+  if(kind!=='income'&&amount>bal(w))return alert('الرصيد مش كفاية في «'+w.name+'». المتاح '+money(bal(w)));
+  const t={id:S.nid++,kind,amount,wallet_id:w.id,to_wallet_id:null,to_amount:null,category:kind==='transfer'?'':curCat(),note:$('#n').value.trim(),date:$('#d').value||today()};
+  let tw=null;
+  if(kind==='transfer'){tw=S.wallets.find(x=>x.id===T.to);if(!tw||tw.id===w.id){S.nid--;return alert('اختر محفظة مختلفة للتحويل إليها')}
+    t.to_wallet_id=tw.id;if(cur(tw)!==cur(w)){t.to_amount=num($('#tam').value);if(t.to_amount<=0){S.nid--;return alert('اكتب المبلغ المستلم في المحفظة الأخرى')}}}
+  const issue=ledgerError(S.wallets,[...S.expenses,t]);if(issue)return alert(issue);
+  S.expenses.push(t);save();month=t.date.slice(0,7);closeSheet();render();
+  if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
+  toast(kind==='expense'?`تم ✓ المتبقي في ${w.name}: ${money(bal(w))} ${CUR[cur(w)]}`:kind==='income'?`تم ✓ رصيد ${w.name}: ${money(bal(w))} ${CUR[cur(w)]}`:`تم ✓ ${w.name}: ${money(bal(w))} · ${tw.name}: ${money(bal(tw))}`)}
+function delTx(id){const t=S.expenses.find(x=>x.id===id);if(!t)return;
+  const rest=S.expenses.filter(x=>x.id!==id),issue=ledgerError(S.wallets,rest);
+  if(issue)return alert('مينفعش تحذف العملية دي: '+issue);
+  const wl=S.wallets.find(x=>x.id===t.wallet_id),what=t.kind==='transfer'?'التحويل':t.kind==='income'?'الدخل':'المصروف';
+  if(!confirm('تحذف '+what+' ده؟\n'+(t.kind==='transfer'?'تحويل':t.category)+' · '+money(t.amount)+' '+CUR[cur(wl)]+(wl?' · '+wl.name:'')+'\n'+(t.date||'')))return;
+  S.expenses=rest;save();render();toast('اتحذفت العملية','تراجع',()=>{S.expenses.push(t);save();render()})}
+
+/* ===== تفاصيل المحفظة ===== */
+function openWI(id){const w=S.wallets.find(x=>x.id===id);if(!w)return;const wm=Object.fromEntries(S.wallets.map(x=>[x.id,x]));
+  const L=S.expenses.filter(t=>t.wallet_id===id||t.to_wallet_id===id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id).slice(0,8);
+  const row=t=>{const out=t.wallet_id===id,tr=t.kind==='transfer',o=wm[out?t.to_wallet_id:t.wallet_id],neg=tr?out:t.kind==='expense',amt=tr&&!out?(t.to_amount||t.amount):t.amount;
+    return`<div class="t"><div class="e">${tr?'🔁':t.kind==='income'?'💵':'🧾'}</div><div class="m"><b>${tr?(out?'تحويل إلى ':'تحويل من ')+esc(o&&o.name):esc(t.category)}</b><small>${esc(t.date)}${t.note?' · '+esc(t.note):''}</small></div><b class="${neg?'expense':'income'}">${neg?'-':'+'}${money(amt)} ${CUR[cur(w)]}</b></div>`};
+  const b=bal(w);
+  sheet(`<div class="row"><h3 style="margin:0">${esc(w.icon)} ${esc(w.name)}${inv(w)?' <span class="pill">استثمار</span>':''}</h3><button class="x" onclick="closeSheet()" aria-label="إغلاق">✕</button></div>
+  <div class="big ${b<0?'neg':''}">${mb(b,cur(w))}</div>
+  ${inv(w)?'<div class="sub" style="color:var(--iv)">غير محسوب في الرصيد المتاح للصرف</div>':''}
+  <div class="lb">آخر العمليات</div>${L.length?`<div>${L.map(row).join('')}</div>`:'<div class="empty" style="padding:14px">لا توجد عمليات بعد</div>'}
+  <button class="mi" style="margin-top:12px" onclick="openWallet(${id})">✏️ تعديل المحفظة</button>`)}
+
+/* ===== المحافظ ===== */
+function openWallet(id){const w=S.wallets.find(x=>x.id===id)||{};sheet(`<h3>${id?'تعديل المحفظة':'محفظة جديدة'}</h3>
+  <div class="g2"><div><label>الأيقونة</label><input id="wi" value="${esc(w.icon||'👛')}"></div><div><label>الاسم</label><input id="wn" value="${esc(w.name||'')}"></div></div>
+  <div class="g2"><div><label>العملة</label><select id="wc">${Object.keys(CUR).map(c=>`<option ${cur(w)===c?'selected':''}>${c}</option>`).join('')}</select></div>
+  <div><label>النوع</label><select id="wt"><option value="normal">عادية (تدخل في الرصيد)</option><option value="invest" ${inv(w)?'selected':''}>استثمار/ادخار (منفصلة)</option></select></div></div>
+  <label>الرصيد الافتتاحي</label><input id="wo" inputmode="decimal" value="${w.opening||0}">
+  <button class="pri" onclick="saveWallet(${id||0})">حفظ</button>${id?`<button class="dg" onclick="delWallet(${id})">حذف المحفظة</button>`:''}`)}
+function saveWallet(id){const name=$('#wn').value.trim();if(!name)return alert('اكتب اسم المحفظة');
+  const o={name,icon:$('#wi').value.trim()||'👛',currency:$('#wc').value,wtype:$('#wt').value,opening:num($('#wo').value)};
+  if(o.opening<0)return alert('الرصيد الافتتاحي لا يمكن أن يكون بالسالب');
+  if(id){const w=S.wallets.find(x=>x.id===id),used=S.expenses.some(t=>t.wallet_id===id||t.to_wallet_id===id);
+    if(used&&o.currency!==cur(w))return alert('مينفعش تغيّر عملة محفظة عليها عمليات.');
+    if(o.wtype==='invest'&&!inv(w)&&S.expenses.some(t=>t.kind==='expense'&&t.wallet_id===id))return alert('المحفظة دي عليها مصروفات؛ مينفعش تتحول لاستثمار.');
+    const proposed=S.wallets.map(x=>x.id===id?{...x,...o}:x),issue=ledgerError(proposed,S.expenses);if(issue)return alert(issue);
+    Object.assign(w,o)}else{const proposed=[...S.wallets,{id:S.nid,...o}],issue=ledgerError(proposed,S.expenses);if(issue)return alert(issue);S.wallets.push({id:S.nid++,...o})}
+  save();closeSheet();render()}
+function delWallet(id){if(S.expenses.some(t=>t.wallet_id===id||t.to_wallet_id===id))return alert('المحفظة عليها عمليات؛ احذف عملياتها أولًا.');
+  if(confirm('حذف المحفظة؟')){S.wallets=S.wallets.filter(w=>w.id!==id);save();closeSheet();render()}}
+
+/* ===== القائمة / النسخ الاحتياطي ===== */
+function openMenu(){sheet(`<h3>القائمة</h3><button class="mi" onclick="openLockMenu()">🔒 قفل التطبيق (${hasLock()?'مفعّل':'غير مفعّل'})</button><button class="mi" onclick="exportData()">⬇️ تصدير نسخة احتياطية (JSON)</button>
+  <button class="mi" onclick="$('#f').click()">⬆️ استيراد نسخة احتياطية متوافقة (JSON)</button>
+  <input type="file" id="f" accept=".json,application/json" class="hid" onchange="importData(this.files[0])">
+  <button class="mi" style="color:var(--no)" onclick="wipe()">🗑️ مسح كل البيانات</button>
+  <div style="font-size:12px;color:var(--mu)">بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة احتياطية من وقت لآخر.</div>`)}
+function exportData(){const b=new Blob([JSON.stringify({app:'masrofat',wallets:S.wallets,expenses:S.expenses},null,1)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='masrofat-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function importData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.wallets)||!Array.isArray(d.expenses))throw new Error('الملف لا يحتوي على المحافظ والعمليات المطلوبة.');
+  const issue=ledgerError(d.wallets,d.expenses);if(issue)throw new Error('لم يتم الاستيراد: '+issue);
+  if(!confirm('سيتم استبدال بياناتك الحالية بـ '+d.wallets.length+' محفظة و '+d.expenses.length+' عملية. متابعة؟'))return;
+  const ids=[...d.wallets,...d.expenses].map(x=>Number(x.id));S={nid:Math.max(10,...ids)+1,wallets:d.wallets,expenses:d.expenses};save();closeSheet();render()}catch(e){alert(e.message||'الملف غير صالح')}};r.readAsText(f)}
+function wipe(){if(confirm('مسح كل المحافظ والعمليات نهائيًا؟')&&confirm('متأكد؟ لا يمكن التراجع.')){localStorage.removeItem('masrofat');S=load();closeSheet();render()}}
+/* ===== قفل التطبيق (كلمة سر + استرجاع بالبصمة / قفل الهاتف) ===== */
+const LK='masrofat_lock',LT='masrofat_try',canCrypto=!!(window.crypto&&crypto.subtle);
+let hiddenAt=0,busy=false,authNext=null;
+const lockData=()=>{try{const d=JSON.parse(localStorage.getItem(LK));return d&&d.s&&d.h?d:null}catch(e){return null}};
+const hasLock=()=>!!lockData();
+const b64e=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function hashPw(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return b64e(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:150000},k,256))}
+async function verifyPw(pw){const d=lockData();return !!d&&await hashPw(pw,b64d(d.s))===d.h}
+const tries=()=>{try{return JSON.parse(localStorage.getItem(LT))||{n:0,u:0}}catch(e){return{n:0,u:0}}};
+const waitLeft=()=>Math.max(0,Math.ceil((tries().u-Date.now())/1000));
+function failTry(){const t=tries();t.n++;if(t.n>=5)t.u=Date.now()+Math.min(30*(t.n-4),600)*1000;try{localStorage.setItem(LT,JSON.stringify(t))}catch(e){}}
+const okTry=()=>{try{localStorage.removeItem(LT)}catch(e){}};
+async function registerDevice(){try{
+  if(!window.PublicKeyCredential||!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))return null;
+  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'مصروفاتي'},
+    user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'masrofat',displayName:'مصروفاتي'},
+    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},attestation:'none',timeout:60000}});
+  return c?b64e(c.rawId):null}catch(e){return null}}
+async function deviceVerify(){const d=lockData();if(!d||!d.c||!window.PublicKeyCredential)return false;
+  try{const ch=crypto.getRandomValues(new Uint8Array(32));
+    const a=await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{type:'public-key',id:b64d(d.c),transports:['internal']}],userVerification:'required',timeout:60000}});
+    if(!a)return false;const ad=new Uint8Array(a.response.authenticatorData),cd=JSON.parse(new TextDecoder().decode(a.response.clientDataJSON));
+    return (ad[32]&4)===4&&cd.type==='webauthn.get'&&cd.challenge===b64e(ch)&&cd.origin===location.origin}catch(e){return false}}
+/* شاشة القفل */
+function showLock(){closeSheet();document.body.classList.add('locked');$('#lock').classList.add('on');$('#lmain').classList.remove('hid');$('#lnew').classList.add('hid');
+  $('#lpw').value='';$('#lerr').textContent='';const d=lockData();$('#lforgot').classList.toggle('hid',!(d&&d.c));setTimeout(()=>$('#lpw').focus(),80)}
+function hideLock(){document.body.classList.remove('locked');$('#lock').classList.remove('on');hiddenAt=0}
+async function tryUnlock(){const e=$('#lerr'),w=waitLeft();if(w>0)return e.textContent='جرّبت كتير. استنى '+w+' ثانية';const pw=$('#lpw').value;if(!pw)return;
+  if(await verifyPw(pw)){okTry();hideLock()}else{failTry();const l=5-tries().n;e.textContent=l>0?'كلمة السر غلط (باقي '+l+' محاولات)':'كلمة السر غلط. استنى '+waitLeft()+' ثانية';$('#lpw').value=''}}
+async function forgot(){busy=true;const ok=await deviceVerify();busy=false;
+  if(ok){$('#lmain').classList.add('hid');$('#lnew').classList.remove('hid');setTimeout(()=>$('#np1').focus(),60)}else $('#lerr').textContent='ماقدرناش نتأكد بالبصمة / قفل الهاتف'}
+async function setNewPw(){const a=$('#np1').value,b=$('#np2').value,e=$('#nerr');if(a.length<4)return e.textContent='كلمة السر لازم ٤ أحرف على الأقل';if(a!==b)return e.textContent='الكلمتين مش متطابقتين';
+  const d=lockData(),salt=crypto.getRandomValues(new Uint8Array(16));d.h=await hashPw(a,salt);d.s=b64e(salt);
+  try{localStorage.setItem(LK,JSON.stringify(d))}catch(x){return e.textContent='تعذّر الحفظ على الجهاز'}okTry();hideLock();toast('تم تعيين كلمة سر جديدة ✓')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();
+  else if(hasLock()&&!busy&&hiddenAt&&Date.now()-hiddenAt>20000&&!document.body.classList.contains('locked'))showLock()});
+/* إعدادات القفل */
+function openLockSetup(change){
+  if(!canCrypto)return sheet('<h3>🔒 قفل التطبيق</h3><div class="note">القفل محتاج إن التطبيق يتفتح من رابط آمن (https). افتحه من رابطه الأصلي وجرّب تاني.</div>');
+  const d=lockData();sheet(`<h3>🔒 ${change?'تغيير كلمة السر':'تفعيل قفل التطبيق'}</h3>
+  <label>${change?'كلمة السر الجديدة':'كلمة السر'} (٤ أحرف على الأقل)</label><input id="lp1" type="password" autocomplete="new-password">
+  <label>أكّد كلمة السر</label><input id="lp2" type="password" autocomplete="new-password">
+  ${d&&d.c?'':'<div class="note">بعد الحفظ هنطلب منك تأكيد بالبصمة أو قفل الهاتف. دي الطريقة اللي هترجّع بيها كلمة السر لو نسيتها.</div>'}
+  <button class="pri" onclick="doSetLock()">حفظ</button>`)}
+async function doSetLock(){const a=$('#lp1').value,b=$('#lp2').value;if(a.length<4)return alert('كلمة السر لازم ٤ أحرف على الأقل');if(a!==b)return alert('كلمتي السر مش متطابقتين');
+  const old=lockData();let cid=old&&old.c||null;
+  if(!cid){busy=true;cid=await registerDevice();busy=false;
+    if(!cid&&!confirm('ماقدرناش نربط البصمة / قفل الهاتف على الجهاز ده.\nلو نسيت كلمة السر مش هتقدر ترجّعها غير بمسح بيانات التطبيق (وده هيمسح محافظك وعملياتك).\nتكمل بكلمة السر بس؟'))return}
+  const salt=crypto.getRandomValues(new Uint8Array(16)),h=await hashPw(a,salt);
+  try{localStorage.setItem(LK,JSON.stringify({s:b64e(salt),h,c:cid}))}catch(e){return alert('تعذّر الحفظ على الجهاز')}
+  okTry();closeSheet();render();toast(old?'تم تغيير كلمة السر ✓':'تم تفعيل القفل 🔒')}
+function openLockMenu(){if(!hasLock())return openLockSetup();const d=lockData();
+  sheet(`<div class="row"><h3 style="margin:0">🔒 قفل التطبيق</h3><button class="x" onclick="closeSheet()" aria-label="إغلاق">✕</button></div>
+  <div class="note" style="margin:6px 0 12px">القفل مفعّل. ${d.c?'البصمة / قفل الهاتف مربوطين للاسترجاع ✓':'⚠️ البصمة / قفل الهاتف غير مربوطين'}</div>
+  <button class="mi" onclick="needAuth(()=>openLockSetup(true))">🔑 تغيير كلمة السر</button>
+  <button class="mi" onclick="needAuth(relink)">👆 ${d.c?'إعادة ربط':'ربط'} البصمة / قفل الهاتف</button>
+  <button class="mi" onclick="showLock()">🔒 اقفل التطبيق الآن</button>
+  <button class="mi" style="color:var(--no)" onclick="needAuth(removeLock)">🔓 إيقاف القفل</button>`)}
+function needAuth(fn){authNext=fn;const d=lockData();
+  sheet(`<h3>🔐 أكّد هويتك</h3><label>كلمة السر الحالية</label><input id="cp" type="password" onkeydown="if(event.key==='Enter')chkAuth()"><div class="lerr" id="cerr"></div>
+  <button class="pri" onclick="chkAuth()">تأكيد</button>${d&&d.c?'<button class="mi" style="margin-top:8px" onclick="chkDev()">👆 بالبصمة / قفل الهاتف</button>':''}`);setTimeout(()=>{const c=$('#cp');c&&c.focus()},60)}
+async function chkAuth(){const e=$('#cerr'),w=waitLeft();if(w>0)return e.textContent='جرّبت كتير. استنى '+w+' ثانية';
+  if(await verifyPw($('#cp').value)){okTry();const f=authNext;authNext=null;f&&f()}else{failTry();e.textContent='كلمة السر غلط'}}
+async function chkDev(){busy=true;const ok=await deviceVerify();busy=false;if(ok){const f=authNext;authNext=null;f&&f()}else $('#cerr').textContent='ماقدرناش نتأكد بالبصمة / قفل الهاتف'}
+async function relink(){busy=true;const c=await registerDevice();busy=false;if(!c)return alert('ماقدرناش نربط البصمة / قفل الهاتف على الجهاز ده');
+  const d=lockData();d.c=c;try{localStorage.setItem(LK,JSON.stringify(d))}catch(e){return alert('تعذّر الحفظ على الجهاز')}closeSheet();render();toast('تم ربط البصمة / قفل الهاتف ✓')}
+function removeLock(){if(!confirm('تأكيد إيقاف قفل التطبيق؟'))return;localStorage.removeItem(LK);okTry();closeSheet();render();toast('تم إيقاف القفل')}
+if(hasLock())showLock();
+render();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
